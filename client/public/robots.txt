@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /projects/
+
+Sitemap: https://YOUR-APP.vercel.app/sitemap.xml
