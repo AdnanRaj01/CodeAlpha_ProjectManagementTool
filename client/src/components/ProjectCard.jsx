@@ -13,8 +13,8 @@ function ProjectCard({ project, role, onEdit, onDelete }) {
       <div className="h-1.5" style={{ backgroundColor: project.color }} />
 
       <Link to={`/projects/${project._id}`} className="block p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500">
-        <div className="flex items-start justify-between gap-2 pr-14">
-          <h3 className="line-clamp-1 text-base font-semibold text-slate-900 dark:text-white">{project.name}</h3>
+        <div className="flex items-start justify-between gap-2 pr-24 sm:pr-14">
+          <h2 className="line-clamp-1 text-base font-semibold text-slate-900 dark:text-white">{project.name}</h2>
         </div>
         <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-slate-500 dark:text-slate-400">
           {project.description || 'No description'}

@@ -1,7 +1,7 @@
 import { io } from 'socket.io-client';
 import api from '../api/axios.js';
 
-// Vercel cannot proxy WebSockets, so in production this points straight to the Render backend.
+// The WebSocket server is the same backend as the API. Defaults to the local backend.
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
 
 // One shared connection for the whole app. <SocketManager /> connects it after login.

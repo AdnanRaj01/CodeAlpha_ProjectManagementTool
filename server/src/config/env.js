@@ -23,7 +23,7 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpires: process.env.JWT_EXPIRES_IN || '7d',
   clientUrls: list(process.env.CLIENT_URL || 'http://localhost:5173'),
-  // Number of reverse proxies in front of this server (Render = 1, Vercel rewrite + Render = 2)
+  // Number of reverse proxies in front of this server (used to read the real client IP for rate limiting)
   trustProxy: Number(process.env.TRUST_PROXY ?? 1),
 };
 

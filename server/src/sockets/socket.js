@@ -71,3 +71,10 @@ export const emitToUser = (userId, event, payload) => {
 export const removeUserFromProjectRoom = (userId, projectId) => {
   io?.in(`user:${userId}`).socketsLeave(`project:${projectId}`);
 };
+
+// Disconnects every websocket client and closes the HTTP server (used for a graceful shutdown)
+export const closeSocket = () =>
+  new Promise((resolve) => {
+    if (!io) return resolve();
+    io.close(() => resolve());
+  });

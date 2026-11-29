@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import api from '../api/axios.js';
 import { socket } from '../lib/socket.js';
 import { timeAgo } from '../utils/format.js';
+import Spinner from './Spinner.jsx';
 
 export default function NotificationBell() {
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ export default function NotificationBell() {
   const [items, setItems] = useState([]);
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
 
   const load = useCallback(() => {
     api
@@ -19,8 +21,9 @@ export default function NotificationBell() {
       .then((res) => {
         setItems(res.data.notifications);
         setUnread(res.data.unreadCount);
+        setStatus('ready');
       })
-      .catch(() => {});
+      .catch(() => setStatus((current) => (current === 'ready' ? current : 'error')));
   }, []);
 
   useEffect(() => {
@@ -106,7 +109,20 @@ export default function NotificationBell() {
           </div>
 
           <ul className="max-h-96 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
-            {items.length === 0 && (
+            {status === 'loading' && (
+              <li className="flex justify-center px-4 py-8 text-indigo-600">
+                <span role="status" aria-label="Loading notifications"><Spinner /></span>
+              </li>
+            )}
+            {status === 'error' && (
+              <li className="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                Could not load notifications.{' '}
+                <button type="button" onClick={() => { setStatus('loading'); load(); }} className="font-medium text-indigo-600 underline dark:text-indigo-400">
+                  Try again
+                </button>
+              </li>
+            )}
+            {status === 'ready' && items.length === 0 && (
               <li className="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">You&apos;re all caught up.</li>
             )}
             {items.map((n) => (
@@ -119,7 +135,7 @@ export default function NotificationBell() {
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.isRead ? 'bg-transparent' : 'bg-indigo-600'}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm text-slate-800 dark:text-slate-200">{n.message}</span>
-                    <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{timeAgo(n.createdAt)}</span>
+                    <span className="mt-0.5 block text-xs text-slate-600 dark:text-slate-400">{timeAgo(n.createdAt)}</span>
                   </span>
                 </button>
               </li>

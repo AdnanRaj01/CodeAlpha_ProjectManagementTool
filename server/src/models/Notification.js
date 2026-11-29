@@ -15,6 +15,11 @@ const notificationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-notificationSchema.index({ recipient: 1, isRead: 1, createdAt: -1 });
+// Latest notifications of a user, newest first (no in-memory sort)
+notificationSchema.index({ recipient: 1, createdAt: -1 });
+// Unread badge count
+notificationSchema.index({ recipient: 1, isRead: 1 });
+// Old notifications are deleted automatically after 90 days, so the collection never grows forever
+notificationSchema.index({ createdAt: 1 }, { expireAfterSeconds: 60 * 60 * 24 * 90 });
 
 export default mongoose.model('Notification', notificationSchema);

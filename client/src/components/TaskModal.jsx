@@ -73,6 +73,14 @@ export default function TaskModal({ task, members, myRole, onClose, onUpdate, on
     if (value !== (task.description || '')) save({ description: value });
   };
 
+  // Title and description save on blur. Escape or a backdrop click closes the modal WITHOUT a blur,
+  // so every way of closing goes through here and saves pending edits first.
+  const handleClose = () => {
+    saveTitle();
+    saveDescription();
+    onClose();
+  };
+
   const toggleAssignee = async (userId) => {
     const next = assigneeIds.includes(userId)
       ? assigneeIds.filter((id) => id !== userId)
@@ -128,14 +136,14 @@ export default function TaskModal({ task, members, myRole, onClose, onUpdate, on
   };
 
   return (
-    <Modal title="Task details" onClose={onClose} size="max-w-2xl">
+    <Modal title="Task details" onClose={handleClose} size="max-w-2xl">
       <div className="space-y-6">
         <div>
           <input
             value={title} onChange={(e) => setTitle(e.target.value)} onBlur={saveTitle} maxLength={150}
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             aria-label="Task title"
-            className="w-full rounded-lg border border-transparent bg-transparent px-2 py-1 -mx-2 text-xl font-semibold text-slate-900 hover:border-slate-300 focus:border-indigo-500 focus:outline-none dark:text-white dark:hover:border-slate-700"
+            className="w-full rounded-lg border border-transparent bg-transparent px-2 py-2 -mx-2 text-xl font-semibold text-slate-900 hover:border-slate-300 focus:border-indigo-500 focus:outline-none dark:text-white dark:hover:border-slate-700"
           />
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Created by {task.createdBy?.name || 'Unknown'} · {timeAgo(task.createdAt)}
@@ -166,7 +174,7 @@ export default function TaskModal({ task, members, myRole, onClose, onUpdate, on
               return (
                 <button
                   key={m._id} type="button" onClick={() => toggleAssignee(m._id)} aria-pressed={active}
-                  className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm transition ${
+                  className={`flex min-h-10 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm transition ${
                     active
                       ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
                       : 'border-slate-300 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -205,7 +213,7 @@ export default function TaskModal({ task, members, myRole, onClose, onUpdate, on
                       <span className="text-xs text-slate-500 dark:text-slate-400">{timeAgo(c.createdAt)}</span>
                       {(c.author?._id === user.id || myRole !== 'member') && (
                         <button type="button" onClick={() => removeComment(c._id)}
-                          className="ml-auto text-xs text-slate-400 hover:text-red-600">Delete</button>
+                          className="-my-3 ml-auto inline-flex min-h-10 items-center px-2 text-xs text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400">Delete</button>
                       )}
                     </div>
                     <p className="mt-0.5 whitespace-pre-wrap break-words text-sm text-slate-700 dark:text-slate-300">{c.text}</p>

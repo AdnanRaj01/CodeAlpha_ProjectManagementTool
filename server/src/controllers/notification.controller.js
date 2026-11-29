@@ -6,7 +6,8 @@ export const getNotifications = asyncHandler(async (req, res) => {
   const limit = Math.min(parseInt(req.query.limit, 10) || 30, 100);
   const [notifications, unreadCount] = await Promise.all([
     Notification.find({ recipient: req.user._id }).sort('-createdAt').limit(limit).lean(),
-    Notification.countDocuments({ recipient: req.user._id, isRead: false }),
+    // The badge only shows "9+", so counting beyond 100 would be wasted work
+    Notification.countDocuments({ recipient: req.user._id, isRead: false }, { limit: 100 }),
   ]);
   res.json({ success: true, unreadCount, notifications });
 });

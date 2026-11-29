@@ -35,7 +35,7 @@ export default function Column({ column, tasks, onOpenTask, onCreate, dragDisabl
     >
       <header className="flex items-center gap-2 px-3 py-3">
         <span className={`h-2.5 w-2.5 rounded-full ${column.dot}`} />
-        <h3 className="text-sm font-semibold">{column.label}</h3>
+        <h2 className="text-sm font-semibold">{column.label}</h2>
         <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
           {tasks.length}
         </span>
@@ -81,7 +81,7 @@ export default function Column({ column, tasks, onOpenTask, onCreate, dragDisabl
         ) : (
           <button
             type="button" onClick={() => setAdding(true)}
-            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-500 transition hover:bg-slate-200 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-600 transition hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <Plus size={16} /> Add task
           </button>

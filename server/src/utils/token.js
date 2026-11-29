@@ -6,7 +6,7 @@ export const signToken = (id) => jwt.sign({ id }, env.jwtSecret, { expiresIn: en
 const cookieOptions = {
   httpOnly: true,
   secure: isProd,
-  // Frontend (Vercel) and backend (Render) are on different domains in production
+  // If the frontend and the API are on different domains in production, cross-site cookies need SameSite=None + Secure
   sameSite: isProd ? 'none' : 'lax',
 };
 

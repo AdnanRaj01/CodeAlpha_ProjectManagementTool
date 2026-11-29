@@ -60,7 +60,7 @@ export default function Login() {
       footer={
         <>
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+          <Link to="/register" className="inline-flex min-h-11 items-center font-medium text-indigo-600 hover:underline dark:text-indigo-400">
             Sign up
           </Link>
         </>

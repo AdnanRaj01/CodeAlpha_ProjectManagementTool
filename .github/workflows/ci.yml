@@ -46,5 +46,3 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-        env:
-          VITE_SITE_URL: https://example.com

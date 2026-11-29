@@ -12,7 +12,7 @@ export default function Spinner({ className = 'h-5 w-5' }) {
 export function FullPageSpinner() {
   const [slow, setSlow] = useState(false);
 
-  // Free hosting goes to sleep when idle. Explain the wait instead of showing an endless spinner.
+  // If the server is slow to answer, explain the wait instead of showing an endless spinner.
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 5000);
     return () => clearTimeout(timer);
@@ -23,9 +23,19 @@ export function FullPageSpinner() {
       <span className="text-indigo-600"><Spinner className="h-8 w-8" /></span>
       {slow && (
         <p className="max-w-xs text-sm text-slate-500 dark:text-slate-400">
-          Waking up the server... Free hosting sleeps when idle, so the first visit can take up to a minute.
+          Still connecting to the server... If this keeps happening, make sure the backend is running.
         </p>
       )}
+    </div>
+  );
+}
+
+
+// Shown inside the app layout while a page chunk downloads (the navbar stays visible)
+export function PageLoader() {
+  return (
+    <div className="flex h-full min-h-[40vh] items-center justify-center text-indigo-600" role="status" aria-label="Loading page">
+      <Spinner className="h-7 w-7" />
     </div>
   );
 }

@@ -50,7 +50,7 @@ export const getPasswordStrength = (password) => {
   if (!password) return { score: 0, label: '', bar: '', text: '' };
   const passed = PASSWORD_RULES.filter((rule) => rule.test(password)).length;
   if (passed <= 2) return { score: 1, label: 'Weak', bar: 'bg-red-500', text: 'text-red-600 dark:text-red-400' };
-  if (passed <= 4) return { score: 2, label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400' };
-  if (password.length < 12) return { score: 3, label: 'Good', bar: 'bg-emerald-400', text: 'text-emerald-600 dark:text-emerald-400' };
+  if (passed <= 4) return { score: 2, label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-700 dark:text-amber-400' };
+  if (password.length < 12) return { score: 3, label: 'Good', bar: 'bg-emerald-400', text: 'text-emerald-700 dark:text-emerald-400' };
   return { score: 4, label: 'Strong', bar: 'bg-emerald-600', text: 'text-emerald-700 dark:text-emerald-400' };
 };

@@ -15,7 +15,7 @@ import notificationRoutes from './routes/notification.routes.js';
 
 const app = express();
 
-app.set('trust proxy', env.trustProxy); // real client IP behind Render/Vercel (rate limit, secure cookies)
+app.set('trust proxy', env.trustProxy); // real client IP behind reverse proxies (rate limit, secure cookies)
 app.use(helmet());
 app.use(cors({ origin: env.clientUrls, credentials: true }));
 app.use(compression());
@@ -23,7 +23,7 @@ app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
 if (env.nodeEnv !== 'test') app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 
-// API responses are private: never let a browser or CDN (e.g. Vercel) cache them
+// API responses are private: never let a browser or a proxy/CDN cache them
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();

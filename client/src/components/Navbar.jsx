@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <header className="z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
       <div className="flex h-16 items-center justify-between px-4 sm:px-6">
-        <Link to="/dashboard" className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+        <Link to="/dashboard" className="flex min-h-11 items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
             <CheckSquare size={18} />
           </span>

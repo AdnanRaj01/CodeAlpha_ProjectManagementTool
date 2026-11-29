@@ -72,7 +72,7 @@ export default function MembersModal({ project, myRole, onChange, onLeft, onClos
             <Avatar user={m.user} size="md" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">
-                {m.user.name} {m.user._id === user.id && <span className="text-slate-400">(you)</span>}
+                {m.user.name} {m.user._id === user.id && <span className="text-slate-500 dark:text-slate-400">(you)</span>}
               </p>
               <p className="truncate text-xs text-slate-500 dark:text-slate-400">{m.user.email}</p>
             </div>

@@ -7,8 +7,8 @@ export default function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
     // Restore session on page load (cookie is sent automatically).
-  // Free hosting sleeps when idle, so a network/5xx error is retried a few times before giving up.
-  useEffect(() => {
+   // A temporary network or server (5xx) error, e.g. while the backend restarts, is retried a few times before giving up.
+   useEffect(() => {
     let cancelled = false;
     const restoreSession = async () => {
       for (let attempt = 1; attempt <= 3; attempt++) {

@@ -27,7 +27,7 @@ function TaskCard({ task, index, onOpen, dragDisabled }) {
           <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${priority.cls}`}>
             {priority.label}
           </span>
-          <h4 className="mt-2 line-clamp-2 text-sm font-medium text-slate-900 dark:text-slate-100">{task.title}</h4>
+          <h3 className="mt-2 line-clamp-2 text-sm font-medium text-slate-900 dark:text-slate-100">{task.title}</h3>
 
           <div className="mt-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

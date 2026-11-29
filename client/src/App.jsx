@@ -5,11 +5,12 @@ import AppLayout from './components/AppLayout.jsx';
 import SocketManager from './components/SocketManager.jsx';
 import { FullPageSpinner } from './components/Spinner.jsx';
 import useAuth from './hooks/useAuth.js';
-import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
+import Landing from './pages/Landing.jsx';
 
-// Code splitting: these pages (and the drag & drop library) load only when needed
-const Landing = lazy(() => import('./pages/Landing.jsx'));
+// Code splitting: these pages (and the drag & drop library) load only when needed.
+// The landing page is NOT lazy: it is the entry page, so it must not wait for a second download.
+const Login = lazy(() => import('./pages/Login.jsx'));
+const Register = lazy(() => import('./pages/Register.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const ProjectBoard = lazy(() => import('./pages/ProjectBoard.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));

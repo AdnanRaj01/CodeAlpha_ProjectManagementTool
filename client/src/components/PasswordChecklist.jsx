@@ -28,7 +28,7 @@ export default function PasswordChecklist({ password }) {
             <li
               key={rule.id}
               className={`flex items-center gap-1.5 text-xs ${
-                ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
+                ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               {ok ? <Check size={14} /> : <X size={14} />}

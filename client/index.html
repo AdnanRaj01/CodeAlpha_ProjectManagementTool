@@ -9,12 +9,12 @@
       name="description"
       content="TaskFlow is a Trello-style project management app. Plan work on Kanban boards, assign tasks, comment and get live updates with your team."
     />
-    <meta name="theme-color" content="#4f46e5" />
-    <link rel="canonical" href="%VITE_SITE_URL%/" />
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Open Graph (LinkedIn, Facebook, WhatsApp) and Twitter previews. Social bots do not run JavaScript,
-         so these tags must live here in the static HTML. VITE_SITE_URL is filled in at build time. -->
+    <!-- Open Graph / Twitter basics (link previews use these static tags, they do not run JavaScript) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TaskFlow" />
     <meta property="og:title" content="TaskFlow | Kanban Project Management for Teams" />
@@ -22,18 +22,12 @@
       property="og:description"
       content="Plan work on Kanban boards, assign tasks, comment and get live updates with your team."
     />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="TaskFlow Kanban board with tasks in To Do, In Progress and Done" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="TaskFlow | Kanban Project Management for Teams" />
     <meta
       name="twitter:description"
       content="Plan work on Kanban boards, assign tasks, comment and get live updates with your team."
     />
-    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
 
     <script type="application/ld+json">
       {
@@ -47,12 +41,6 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <script>
       // Apply saved theme before first paint (prevents white flash in dark mode)
       try {
@@ -64,7 +52,15 @@
     </script>
   </head>
   <body>
-    <noscript>TaskFlow needs JavaScript to run. Please enable JavaScript in your browser.</noscript>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.6">
+        <h1>TaskFlow: Kanban project management for teams</h1>
+        <p>
+          Plan work on Kanban boards, assign tasks, comment and get live updates with your team.
+          TaskFlow needs JavaScript to run, so please enable JavaScript in your browser.
+        </p>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

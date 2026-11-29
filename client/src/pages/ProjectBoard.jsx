@@ -197,7 +197,7 @@ function ProjectBoard({ id }) {
       <div className="space-y-4 px-4 pb-4 pt-5 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <Link to="/dashboard" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600 dark:text-slate-400">
+            <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-1 text-sm text-slate-500 hover:text-indigo-600 dark:text-slate-400">
               <ArrowLeft size={14} /> All projects
             </Link>
             <div className="mt-1 flex items-center gap-3">
@@ -214,9 +214,11 @@ function ProjectBoard({ id }) {
               <p className="mt-1 line-clamp-1 text-sm text-slate-500 dark:text-slate-400">{project.description}</p>
             )}
           </div>
-          <button type="button" onClick={() => setMembersOpen(true)} className="btn-secondary" aria-label="Manage members">
-            <AvatarStack users={project.members.map((m) => m.user)} max={4} size="xs" />
-            <Users size={16} /> Members
+          <button type="button" onClick={() => setMembersOpen(true)} className="btn-secondary">
+            <span aria-hidden="true">
+              <AvatarStack users={project.members.map((m) => m.user)} max={4} size="xs" />
+            </span>
+            <Users size={16} aria-hidden="true" /> Members
           </button>
         </div>
 

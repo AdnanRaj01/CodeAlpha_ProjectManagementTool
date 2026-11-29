@@ -2,7 +2,7 @@ import http from 'http';
 import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import { connectDB } from './config/db.js';
-import { initSocket } from './sockets/socket.js';
+import { initSocket, closeSocket } from './sockets/socket.js';
 import app from './app.js';
 
 const start = async () => {
@@ -16,10 +16,12 @@ const start = async () => {
 
   const shutdown = async (signal) => {
     console.log(`${signal} received. Shutting down...`);
-    server.close(async () => {
-      await mongoose.connection.close();
-      process.exit(0);
-    });
+    // Safety net: never hang forever
+    setTimeout(() => process.exit(1), 10000).unref();
+    // server.close() alone waits for open websocket connections, so close those first
+    await closeSocket();
+    await mongoose.connection.close();
+    process.exit(0);
   };
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));

@@ -1,6 +1,7 @@
+// Shade 700 keeps the white initials readable (contrast of at least 4.5:1)
 const COLORS = [
-  'bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500',
-  'bg-sky-500', 'bg-violet-500', 'bg-teal-500', 'bg-orange-500',
+  'bg-indigo-700', 'bg-emerald-700', 'bg-amber-700', 'bg-rose-700',
+  'bg-sky-700', 'bg-violet-700', 'bg-teal-700', 'bg-orange-700',
 ];
 const SIZES = {
   xs: 'h-5 w-5 text-[10px]',

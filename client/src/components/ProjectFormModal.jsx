@@ -40,7 +40,7 @@ export default function ProjectFormModal({ project, onClose, onSaved }) {
             placeholder="e.g. Website Redesign" className="input" />
         </div>
         <div>
-          <label htmlFor="p-desc" className="label">Description <span className="text-slate-400">(optional)</span></label>
+          <label htmlFor="p-desc" className="label">Description <span className="text-slate-500 dark:text-slate-400">(optional)</span></label>
           <textarea id="p-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={500}
             placeholder="What is this project about?" className="input resize-none" />
         </div>
